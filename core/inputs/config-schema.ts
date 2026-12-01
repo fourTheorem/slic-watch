@@ -210,6 +210,7 @@ const slicWatchSchema: JSONSchema4 = {
         actionsEnabled: { type: 'boolean', default: true }
       }
     },
+    alarmNamePrefix: { type: 'string', maxLength: 128 },
     enabled: { type: 'boolean' }
   },
   required: [],

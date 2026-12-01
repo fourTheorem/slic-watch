@@ -14,6 +14,11 @@ export interface SlicWatchConfig {
    */
   alarmActionsConfig?: AlarmActionsConfig
   /**
+   * Literal prefix for the name of every alarm. Alarm names must be unique within an account and region, so stacks
+   * that share logical IDs or resource names need different prefixes.
+   */
+  alarmNamePrefix?: string
+  /**
    * Enable or disable notifications to configured SNS Topics
    */
   enabled?: boolean

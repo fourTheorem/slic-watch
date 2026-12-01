@@ -443,6 +443,13 @@ slicWatch:
     actionsEnabled: 
       - true # Defaults to true
 ```
+
+- Alarm names must be unique within an account and region. Most alarm names are derived from logical IDs or resource names. If two stacks exist with the same logical IDs, alarm names can conflict. The optional `alarmNamePrefix` parameter can be used to prepend a discriminator to alarm names. For example:
+```yaml
+slicWatch:
+  alarmNamePrefix: myenv-
+```
+
 - Alarms or dashboards can be disabled at any level in the configuration by adding `enabled: false`. You can even disable all plugin functionality by specifying `enabled: false` at the top-level plugin configuration.
 
 A complete set of supported options along with their defaults are shown in [default-config.ts](./core/inputs/default-config.ts)
