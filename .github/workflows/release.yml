@@ -34,10 +34,9 @@ jobs:
           node-version: 24.x
           registry-url: "https://registry.npmjs.org"
           package-manager-cache: false # avoid cache poisoning in a publishing workflow
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.8"
       - uses: aws-actions/setup-sam@341eee193f458fa5aae5d52c94b0c5cf3a1c5a52 # v3
+        with:
+          use-installer: true # no Python required
       - name: Install dependencies
         run: npm ci
       - name: Add locked esbuild to PATH
