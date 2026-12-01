@@ -91,6 +91,8 @@
   "overrides": {
     "lint-staged": {
       "yaml": "^2.9.1"
-    }
+    },
+    "glob@13": "^14.0.7",
+    "minimatch@10": "^11.0.10"
   }
 }
