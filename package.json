@@ -1,6 +1,6 @@
 {
   "name": "slic-watch",
-  "version": "3.4.1",
+  "version": "4.0.0",
   "description": "Root project for SLIC Watch",
   "main": "index.js",
   "type": "module",
@@ -31,7 +31,7 @@
     "test:report": "tap report html",
     "test": "npm run lint && npm run test:packages && npm run test:snapshots",
     "prepare": "test ! -d '.git' || is-ci || husky install",
-    "version": "npm version $npm_package_version --workspaces && ./scripts/sync-macro-version.cjs && git add **/package.json cf-macro/template.yaml"
+    "version": "npm version $npm_package_version --workspaces --no-workspaces-update && npm install --package-lock-only && ./scripts/sync-macro-version.cjs && git add package.json package-lock.json '*/package.json' cf-macro/template.yaml"
   },
   "tap": {
     "node-arg": [
