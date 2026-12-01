@@ -23,6 +23,7 @@
     "audit": "npm audit --omit dev fix && npm audit --workspaces --omit dev",
     "build": "npm run build -w core && npm run build -w cf-macro && npm run build -w serverless-plugin",
     "lint": "eslint .",
+    "lint:actions": "uvx zizmor@1.33.1 --offline .github",
     "lintfix": "eslint --cache --fix .",
     "test:packages": "DEBUG_LEVEL=info tap --include='**/tests/**/*.ts' --exclude='**/tests/**/*snapshot.test.ts' --coverage-report=lcovonly --allow-incomplete-coverage",
     "test:snapshots": "DEBUG_LEVEL=info tap --include='**/tests/**/*snapshot.test.ts' --coverage-report=lcovonly --allow-incomplete-coverage",
