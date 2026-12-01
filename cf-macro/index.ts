@@ -37,7 +37,7 @@ export async function handler (event: Event): Promise<MacroResponse> {
 
     const config = resolveSlicWatchConfig(slicWatchConfig)
 
-    addAlarms(config.alarms, config.alarmActionsConfig, transformedTemplate)
+    addAlarms(config.alarms, config.alarmActionsConfig, transformedTemplate, config.alarmNamePrefix)
     addDashboard(config.dashboard, transformedTemplate)
     outputFragment = transformedTemplate
   } catch (err) {

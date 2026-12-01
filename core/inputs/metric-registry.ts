@@ -92,7 +92,14 @@ export const metricRegistryByConfigType: Record<ConfigType, ServiceMetricRegistr
     '5xxErrors': { alarm: '5xxErrors', widget: '5xxErrors' },
     '4xxErrors': { alarm: '4xxErrors', widget: '4xxErrors' },
     TotalRequestLatency: { alarm: 'TotalRequestLatency', widget: 'TotalRequestLatency' },
-    AllRequests: { alarm: 'AllRequests', widget: 'AllRequests' }
+    AllRequests: { alarm: 'AllRequests', widget: 'AllRequests' },
+    GetRequests: { alarm: 'GetRequests', widget: 'GetRequests' },
+    PutRequests: { alarm: 'PutRequests', widget: 'PutRequests' },
+    DeleteRequests: { alarm: 'DeleteRequests', widget: 'DeleteRequests' },
+    PostRequests: { alarm: 'PostRequests', widget: 'PostRequests' },
+    ListRequests: { alarm: 'ListRequests', widget: 'ListRequests' },
+    BytesDownloaded: { alarm: 'BytesDownloaded', widget: 'BytesDownloaded' },
+    BytesUploaded: { alarm: 'BytesUploaded', widget: 'BytesUploaded' }
   }
 }
 
