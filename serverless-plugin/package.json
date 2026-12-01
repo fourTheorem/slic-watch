@@ -1,6 +1,6 @@
 {
   "name": "serverless-slic-watch-plugin",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Serverless plugin for automatic alarms and dashboards",
   "main": "dist/index.js",
   "repository": {

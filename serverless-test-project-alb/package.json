@@ -1,6 +1,6 @@
 {
   "name": "serverless-test-project-alb",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Test project for SLIC Watch serverless plugin",
   "main": "alb-handler.js",
   "repository": {
