@@ -81,7 +81,7 @@ class ServerlessPlugin {
 
       merge(compiledTemplate, additionalResources)
       addDashboard(config.dashboard, compiledTemplate)
-      addAlarms(config.alarms, config.alarmActionsConfig, compiledTemplate)
+      addAlarms(config.alarms, config.alarmActionsConfig, compiledTemplate, config.alarmNamePrefix)
     }
   }
 }

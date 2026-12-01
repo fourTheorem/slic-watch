@@ -4,6 +4,7 @@ import type Template from 'cloudform-types/types/template'
 import { cascade } from '../inputs/cascading-config'
 import type {
   AlarmActionsConfig,
+  AlarmTemplate,
   SlicWatchAlarmConfig,
   SlicWatchCascadedAlarmsConfig, SlicWatchMergedConfig
 } from './alarm-types'
@@ -22,6 +23,7 @@ import createAlbTargetAlarms from './alb-target-group'
 import createAppSyncAlarms from './appsync'
 import createS3Alarms from './s3'
 import { addResource } from '../cf-template'
+import { prefixAlarmName } from './alarm-utils'
 
 /**
  * Add Alarm resources for all supported and enabled services and metrics
@@ -30,11 +32,13 @@ import { addResource } from '../cf-template'
  * @param functionAlarmProperties Specific properties optionally set per Lambda function
  * @param alarmActionsConfig Defines whether actions occur when alarms change status
  * @param compiledTemplate The template to which alarms will be added
+ * @param alarmNamePrefix Optional literal prefix for every alarm name, to keep names unique across stacks
  */
 export default function addAlarms (
   alarmProperties: SlicWatchCascadedAlarmsConfig<SlicWatchAlarmConfig>,
   alarmActionsConfig: AlarmActionsConfig,
-  compiledTemplate: Template
+  compiledTemplate: Template,
+  alarmNamePrefix?: string
 ) {
   const {
     Lambda: lambdaConfig,
@@ -76,6 +80,9 @@ export default function addAlarms (
     }
   }
   for (const [resourceName, resource] of Object.entries(resources)) {
+    if (alarmNamePrefix != null && alarmNamePrefix !== '') {
+      prefixAlarmName(resource as AlarmTemplate, alarmNamePrefix)
+    }
     addResource(resourceName, resource as Resource, compiledTemplate)
   }
 }

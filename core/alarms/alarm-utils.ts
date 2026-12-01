@@ -1,5 +1,6 @@
 import type { Template } from 'cloudform'
 import type { AlarmProperties } from 'cloudform-types/types/cloudWatch/alarm'
+import { Fn } from 'cloudform'
 import { pascal } from 'case'
 
 import type { AlarmActionsConfig, AlarmTemplate, CloudFormationResources, OptionalAlarmProps, SlicWatchMergedConfig } from './alarm-types'
@@ -113,4 +114,21 @@ export function makeAlarmLogicalId (service: string, givenName: string, metricId
  */
 export function getStatisticName (alarmConfig: AlarmProperties) {
   return alarmConfig.Statistic ?? alarmConfig.ExtendedStatistic
+}
+
+/**
+ * Prepend a prefix to the name of an alarm. Alarm names must be unique within an account and region, and most
+ * names are derived from logical IDs or resource names that two stacks can share.
+ *
+ * @param alarm The alarm resource. Alarms without an explicit name are left unchanged
+ * @param prefix The literal prefix to prepend
+ */
+export function prefixAlarmName (alarm: AlarmTemplate, prefix: string): void {
+  const properties = alarm.Properties
+  if (properties?.AlarmName == null) {
+    return
+  }
+  properties.AlarmName = typeof properties.AlarmName === 'string'
+    ? `${prefix}${properties.AlarmName}`
+    : Fn.Join('', [prefix, properties.AlarmName])
 }
