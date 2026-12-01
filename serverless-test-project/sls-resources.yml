@@ -29,19 +29,22 @@ Resources:
     Properties:
       BucketName: !Sub 'slic-watch-test-project-bucket-logs-${AWS::AccountId}-${AWS::Region}'
 
-  # Bucket policy to allow S3 to write logs (ACLs are disabled on new buckets)
   bucketLogsPolicy:
     Type: AWS::S3::BucketPolicy
     Properties:
       Bucket: !Ref bucketLogs
       PolicyDocument:
+        Version: '2012-10-17'
         Statement:
-          - Effect: Allow
+          - Sid: AllowS3ServerAccessLogs
+            Effect: Allow
             Principal:
               Service: logging.s3.amazonaws.com
             Action: s3:PutObject
-            Resource: !Sub '${bucketLogs.Arn}/s3-access-logs/*'
+            Resource: !Sub 'arn:${AWS::Partition}:s3:::slic-watch-test-project-bucket-logs-${AWS::AccountId}-${AWS::Region}/s3-access-logs/*'
             Condition:
+              ArnLike:
+                aws:SourceArn: !Sub 'arn:${AWS::Partition}:s3:::slic-watch-test-project-bucket-${AWS::AccountId}-${AWS::Region}'
               StringEquals:
                 aws:SourceAccount: !Ref AWS::AccountId
 
@@ -136,7 +139,7 @@ Resources:
   subnet:
     Type: AWS::EC2::Subnet
     Properties:
-      AvailabilityZone: ${aws:region}a
+      AvailabilityZone: ${self:provider.region}a
       CidrBlock: 10.0.16.0/20
       VpcId: !Ref vpc
 

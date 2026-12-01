@@ -2,3 +2,12 @@
 . "$(dirname "$0")/_/husky.sh"
 
 npx lint-staged
+
+# Lint GitHub Actions workflows when they (or dependabot config) are staged
+if git diff --cached --name-only | grep -qE '^\.github/(workflows/|dependabot\.ya?ml)'; then
+  if command -v uvx >/dev/null 2>&1; then
+    npm run --silent lint:actions
+  else
+    echo "warning: uvx not found, skipping zizmor (install uv: https://docs.astral.sh/uv/). CI will still run it." >&2
+  fi
+fi

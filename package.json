@@ -23,6 +23,7 @@
     "audit": "npm audit --omit dev fix && npm audit --workspaces --omit dev",
     "build": "npm run build -w core && npm run build -w cf-macro && npm run build -w serverless-plugin",
     "lint": "eslint .",
+    "lint:actions": "uvx zizmor@1.33.1 --offline .github",
     "lintfix": "eslint --cache --fix .",
     "test:packages": "DEBUG_LEVEL=info tap --include='**/tests/**/*.ts' --exclude='**/tests/**/*snapshot.test.ts' --coverage-report=lcovonly --allow-incomplete-coverage",
     "test:snapshots": "DEBUG_LEVEL=info tap --include='**/tests/**/*snapshot.test.ts' --coverage-report=lcovonly --allow-incomplete-coverage",
@@ -70,7 +71,7 @@
     "typescript": "^4.9.5"
   },
   "engines": {
-    "node": ">=12.0"
+    "node": ">=20.0"
   },
   "engineStrict": true,
   "license": "Apache",
@@ -83,6 +84,8 @@
     "@types/lodash": "^4.14.191",
     "case": "^1.6.3",
     "lodash": "^4.17.21",
+    "serverless": "4.34.0",
+    "serverless-appsync-plugin": "1.0.9",
     "yaml": "^1.10.2"
   },
   "overrides": {

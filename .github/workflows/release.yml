@@ -8,44 +8,56 @@ on:
 env:
   SAR_BUCKET_NAME : ${{ secrets.SAR_BUCKET_NAME }}
   AWS_REGION : "eu-west-1"
+  SERVERLESS_ACCESS_KEY: ${{ secrets.SERVERLESS_ACCESS_KEY }}
 
 permissions:
-  id-token: write
   contents: read
 
 jobs:
   release:
     name: release
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC for npm trusted publishing, provenance and AWS credentials
+    concurrency:
+      group: release
+      cancel-in-progress: false
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up Node.js with OIDC
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24.x
           registry-url: "https://registry.npmjs.org"
-      - uses: aws-actions/setup-sam@v3
+          package-manager-cache: false # avoid cache poisoning in a publishing workflow
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          use-installer: true
-      - name: Install esbuild
-        run: npm install esbuild -g
+          python-version: "3.8"
+      - uses: aws-actions/setup-sam@341eee193f458fa5aae5d52c94b0c5cf3a1c5a52 # v3
       - name: Install dependencies
         run: npm ci
+      - name: Add locked esbuild to PATH
+        run: echo "${GITHUB_WORKSPACE}/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Build TypeScript
         run: npm run build
       - name: NPM security audit
         run: npm run audit
       - name: configure aws credentials
-        uses: aws-actions/configure-aws-credentials@v6
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ secrets.SAR_DEPLOYMENT_IAM_ROLE }}
           role-session-name: github-action-sar-deploy-session
           aws-region: ${{ env.AWS_REGION }}
       - name: NPM publish packages with OIDC
+        env:
+          PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
           cp README.md serverless-plugin
-          [[ "${{ github.event.release.prerelease }}" = true ]] && export NPM_PUBLISH_ARGS="--tag next" || export NPM_PUBLISH_ARGS=""
+          [[ "${PRERELEASE}" = true ]] && export NPM_PUBLISH_ARGS="--tag next" || export NPM_PUBLISH_ARGS=""
           npm publish ${NPM_PUBLISH_ARGS} --provenance --workspace slic-watch-core --workspace serverless-slic-watch-plugin
       - name: SAR publish
         run: |
