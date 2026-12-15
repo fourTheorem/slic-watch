@@ -35,7 +35,20 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # OIDC for aws-actions/configure-aws-credentials
+
+    services:
+      moto:
+        image: motoserver/moto:5.2.7@sha256:9d6a02f85c40484818cece7a5f54cb27ca4a5eabcfe395c8da1462dcd4997219
+        ports:
+          - 5000:5000
+
+    env:
+      # Serverless Framework v4 calls AWS (STS, CloudFormation, SSM, S3) even for `sls package`.
+      # Point it at moto so no real AWS credentials are needed.
+      AWS_ACCESS_KEY_ID: testing
+      AWS_SECRET_ACCESS_KEY: testing
+      AWS_ENDPOINT_URL: http://127.0.0.1:5000
+      SLS_AWS_SDK: "3"
 
     strategy:
       matrix:
@@ -54,12 +67,6 @@ jobs:
         name: Run unit tests
       - name: Build TypeScript
         run: npm run build
-      - name: configure aws credentials
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
-        with:
-          role-to-assume: ${{ secrets.SLIC_WATCH_BUILD_ROLE }}
-          role-session-name: github-action-sar-deploy-session
-          aws-region: ${{ env.AWS_REGION }}
       - working-directory: ./serverless-test-project
         run: npm test
         name: Run Serverless Framework packaging test
